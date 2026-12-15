@@ -110,6 +110,5 @@ không push thẳng vào `main`; mỗi việc = 1 issue + 1 nhánh `pX/ten-viec`
 - [ ] Mã nguồn + config + dữ liệu CSV + script vẽ (repo này)
 - [ ] Video demo 3–5 phút / pcap / log (`demo/`)
 - [ ] Slide bảo vệ
-- [ ] Bảng phân công + nhật ký đóng góp ([docs/NHAT_KY_DONG_GOP.md](docs/NHAT_KY_DONG_GOP.md))
 - [ ] Khai báo sử dụng AI ([docs/KHAI_BAO_AI.md](docs/KHAI_BAO_AI.md))
 - [ ] File nén `ET4230_HK[ky]_N[so-nhom]_D09.zip` (dùng `scripts/make_submission.sh`)
