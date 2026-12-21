@@ -4,10 +4,6 @@ Nguyên tắc: **3 người code + thử nghiệm (P1–P3), 1 người chuyên 
 Mỗi người code sở hữu một khối code + một nhóm thí nghiệm, và viết **ghi chú kỹ thuật** (`docs/ghi_chu/pX.md`)
 để P4 viết báo cáo. P4 viết toàn bộ báo cáo, slide, quản lý hồ sơ nộp.
 
-> Lưu ý:
-> - Đề quy định nhóm 05 người. Nhóm 4 người cần báo giảng viên và xin duyệt phân công này ở Bước 1 (Đề xuất).
-> - Bảo vệ cá nhân (30%) có tiêu chí "thao tác demo/đọc mã và dữ liệu". P4 vẫn nên đọc hiểu code,
->   tự chạy được `run_once.py` và giải thích được các biểu đồ; P1–P3 phải trình bày được phần lý thuyết của module mình.
 
 ---
 
