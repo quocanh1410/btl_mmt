@@ -1,95 +1,62 @@
-# Bảng phân công – Đề 09
+# Bảng phân công – Đề 09 (Nhóm 09)
 
-Nguyên tắc: **3 người code + thử nghiệm (P1–P3), 1 người chuyên báo cáo (P4)**.
-Mỗi người code sở hữu một khối code + một nhóm thí nghiệm, và viết **ghi chú kỹ thuật** (`docs/ghi_chu/pX.md`)
-để P4 viết báo cáo. P4 viết toàn bộ báo cáo, slide, quản lý hồ sơ nộp.
+Phân công cuối cùng, khớp với Bảng 1.1 trong báo cáo (`report/BaoCao_ET4230_De09_Nhom09.docx`, mục 1.4).
 
-
----
-
-## P1 – Bên gửi · Tích hợp
-
-**Code**
-- `src/tcpfc/sender.py`
-  - Biến trạng thái: `snd_una`, `snd_nxt`, `MSS`, `rwnd` nhận được, tổng số byte cần gửi.
-  - Sliding window: chỉ gửi khi `snd_nxt - snd_una + MSS <= min(rwnd, max_wnd)`.
-  - Xử lý ACK tích lũy: trượt `snd_una`, cập nhật `rwnd`, gửi tiếp.
-  - Retransmission timeout (RTO cố định hoặc RFC 6298 – ghi rõ) → gửi lại từ `snd_una` (Go-Back-N).
-  - **Zero window**: persist timer, window probe, backoff thời gian probe.
-- `src/tcpfc/simulation.py`: ghép engine + channel + sender + receiver + metrics, `run(config, seed) -> dict`.
-- `tests/test_sender.py`, `tests/test_end_to_end.py`.
-
-**Thử nghiệm**: kịch bản quét **RTT** và **tỷ lệ mất gói** (`sweep_rtt`, `sweep_loss`); kiểm tra kết quả hợp lý, giải thích hiện tượng timeout/probe.
-
-**Ghi chú cho báo cáo** (`docs/ghi_chu/p1.md`): thuật toán bên gửi, giả định, nhận xét kết quả RTT/mất gói → P4 dùng cho mục 4, 7.2, 7.4.
-
-**Quản lý kỹ thuật**: review & merge PR vào `main`, giữ CI xanh.
-
----
-
-## P2 – Bên nhận · Bộ đệm · Chỉ tiêu đo
-
-**Code**
-- `src/tcpfc/receiver.py`
-  - Bộ đệm nhận `buffer_size`; `rcv_nxt`; segment ngoài thứ tự (lưu hoặc bỏ – ghi rõ).
-  - `rwnd = buffer_size - buffered_bytes` gửi trong mỗi ACK.
-  - Ứng dụng đọc với tốc độ `app_read_rate`, chu kỳ `app_read_interval`.
-  - **Window update** khi rwnd tăng từ < MSS lên ≥ MSS.
-  - (Tùy chọn) tránh Silly Window Syndrome phía nhận.
-- `src/tcpfc/metrics.py`: goodput, dữ liệu đang bay, buffer occupancy, trễ hoàn tất, số lần zero window/timeout/probe (trung bình theo thời gian).
-- `tests/test_receiver.py`, `tests/test_metrics.py`.
-
-**Thử nghiệm**: 3 kịch bản tải S1/S2/S3, quét **buffer_size** và **app_read_rate** (`sweep_buffer`, `sweep_app_rate`) → chứng minh **phía nhận trở thành nút cổ chai**, so sánh với lý thuyết `min(B/RTT, R_app)`.
-
-**Ghi chú cho báo cáo** (`docs/ghi_chu/p2.md`): mô hình bên nhận, định nghĩa & công thức chỉ tiêu, nhận xét kết quả → P4 dùng cho mục 5, 6.3, 7.1, 7.3, 7.6.
-
----
-
-## P3 – Kênh truyền · Engine · Hạ tầng thí nghiệm · Demo TCP thật
-
-**Code**
-- `src/tcpfc/engine.py` (đã có bản khởi đầu – kiểm thử, mở rộng), `src/tcpfc/channel.py` (trễ RTT/2, jitter, mất gói Bernoulli, seed).
-- `scripts/run_experiments.py`: chạy mọi kịch bản × 5 seed → `results/raw/*.csv`, `results/summary.csv` (mean/std).
-- `scripts/plot_results.py`: các biểu đồ có tiêu đề, đơn vị, chú giải, error bar; biểu đồ chuỗi thời gian in-flight/rwnd/buffer.
-- `scripts/make_submission.sh`, `results/ENVIRONMENT.md`.
-- `tests/test_engine.py`, `tests/test_channel.py`.
-- `demo/real_tcp/`: TCP thật trên 2 máy/VM (SO_RCVBUF nhỏ + đọc chậm, `tc netem`), Wireshark: ZeroWindow / ZeroWindowProbe / Window Update. Quay **video demo 3–5 phút**.
-
-**Thử nghiệm**: chạy bản cuối toàn bộ thí nghiệm, xuất biểu đồ cho báo cáo; thí nghiệm TCP thật.
-
-**Ghi chú cho báo cáo** (`docs/ghi_chu/p3.md`): kiến trúc mô phỏng, mô hình kênh, giới hạn mô hình, kết quả Wireshark → P4 dùng cho mục 3, 8.
-
----
-
-## P4 – Báo cáo · Slide · Hồ sơ nộp (không code)
-
-- Viết **toàn bộ báo cáo** `report/sections/*.md` (15–25 trang) dựa trên ghi chú kỹ thuật, biểu đồ và CSV của P1–P3:
-  - Tự nghiên cứu & viết ngay từ tuần 1: mục 1 (mục tiêu), 2 (lý thuyết: sliding window, rwnd, zero window, persist timer, SWS, flow vs congestion control), 10 (tài liệu tham khảo – RFC 9293, 6298, 1122).
-  - Từ GĐ 3: mục 3–6 theo ghi chú kỹ thuật.
-  - Từ GĐ 4: mục 7–9 (phân tích: tách rõ Quan sát – Nhận định – Giới hạn; mọi hình ghi tham số, số seed, đơn vị).
-- Vẽ **sơ đồ khối, sơ đồ trình tự** (sequence diagram) gửi/nhận/zero window cho báo cáo và slide.
-- Ghép báo cáo → PDF; làm **slide bảo vệ** (mỗi người code góp 2–4 slide nội dung phần mình, P4 thống nhất hình thức).
-- Hồ sơ: đề xuất gửi giảng viên (Bước 1), `docs/NHAT_KY_DONG_GOP.md` (nhắc mọi người ghi hàng tuần), `docs/KHAI_BAO_AI.md`, rà checklist mục VII của đề, biên bản họp.
-- Review PR ở góc độ "đọc có hiểu không": docstring, giả định, tên biến khớp với báo cáo.
-
----
-
-## Luồng phối hợp code → báo cáo
-
-```
-P1/P2/P3: code + test ──► chạy thí nghiệm ──► CSV + biểu đồ (P3) ──┐
-         └─► ghi chú kỹ thuật docs/ghi_chu/pX.md ──────────────────┼──► P4 viết báo cáo + slide
-P4: lý thuyết (tuần 1–2) ──────────────────────────────────────────┘
-```
-P4 hỏi lại trực tiếp trong issue/PR khi ghi chú chưa rõ; người code trả lời trong 24h.
-
-## Mốc thời gian (điều chỉnh theo hạn nộp thực tế)
-
-| Giai đoạn | P1–P3 (code & thử nghiệm) | P4 (báo cáo) |
+| Thành viên | MSSV | Phần phụ trách |
 |---|---|---|
-| GĐ1 | Chốt `GIAO_DIEN.md` | Gửi đề xuất + phân công cho GV; khung báo cáo |
-| GĐ2 | Mỗi module qua test đơn vị; ghép end-to-end không mất gói | Viết mục 1, 2, 10 |
-| GĐ3 | Đủ chức năng (mất gói, zero window, window update); demo TCP thật lần 1; ghi chú kỹ thuật bản 1 | Viết mục 3, 4, 5, 6; sơ đồ |
-| GĐ4 | Chạy đủ kịch bản × 5 seed, CSV + biểu đồ | Viết mục 7, 8 |
-| GĐ5 | Sửa lỗi, video demo, góp slide | Mục 9, ghép PDF, slide |
-| GĐ6 | Chạy lại trên máy sạch | Rà checklist, nén & nộp |
+| Lã Quốc Anh (nhóm trưởng) | 20233247 | Bên gửi (`sender.py`), tích hợp mô phỏng (`simulation.py`), demo TCP thực và Wireshark (cùng Đức) |
+| Đỗ Hoàng Minh Quân | 20233591 | Bên nhận (`receiver.py`), chỉ tiêu đo (`metrics.py`), thuyết trình |
+| Vũ Minh Đức | 20233339 | Báo cáo, slide, bộ lập lịch sự kiện (`engine.py`), demo TCP thực và Wireshark (cùng Quốc Anh) |
+| Lê Minh Tiến | 20233668 | Kênh truyền (`channel.py`), script thí nghiệm, thuyết trình |
+
+---
+
+## Lã Quốc Anh – Bên gửi · Tích hợp · Demo TCP thực
+
+- `src/tcpfc/sender.py`: cửa sổ trượt theo rwnd (`snd_una`, `snd_nxt`), xử lý ACK tích lũy,
+  RTO 1 s có nhân đôi và Go-Back-N, persist timer và window probe với khoảng chờ nhân đôi.
+- `src/tcpfc/simulation.py`: ghép engine, kênh, bên gửi, bên nhận, metrics; `run(config, seed)`;
+  tính giới hạn lý thuyết `min(B/RTT, C·MSS/(MSS+40), R_app)`.
+- Kiểm thử: `tests/test_sender.py`, `tests/test_end_to_end.py`.
+- Demo TCP thực (cùng Đức): `demo/real_tcp/`, chạy một máy qua loopback (báo cáo mục 6.6) và hai máy
+  qua Wi-Fi (mục 6.7), bắt gói bằng Wireshark → `demo/pcap/`, `demo/screenshots/`.
+- Quản lý kho mã: review, merge, giữ CI xanh.
+
+## Đỗ Hoàng Minh Quân – Bên nhận · Chỉ tiêu đo · Thuyết trình
+
+- `src/tcpfc/receiver.py`: bộ đệm nhận B, `rcv_nxt`, segment sai thứ tự, rwnd có quy tắc tránh SWS,
+  ứng dụng đọc định kỳ (`app_read_rate`, `app_read_interval`, tạm dừng), window update theo quy tắc
+  của Linux (cửa sổ mới ≥ 2 × phần bên gửi đang biết).
+- `src/tcpfc/metrics.py`: goodput, dữ liệu đang bay, mức chiếm bộ đệm, thời gian hoàn tất,
+  số lần / thời gian zero window, probe, window update, timeout (trung bình theo thời gian).
+- Kiểm thử: `tests/test_receiver.py`, `tests/test_metrics.py`.
+- Thuyết trình phần kết quả.
+
+## Vũ Minh Đức – Báo cáo · Slide · Engine · Demo TCP thực
+
+- `src/tcpfc/engine.py`: bộ lập lịch sự kiện rời rạc (heap, đặt/hủy lịch, chạy theo thời gian).
+- Kiểm thử: `tests/test_engine.py`.
+- Báo cáo (`report/`), slide bảo vệ (`slides/`), sơ đồ và lưu đồ.
+- Demo TCP thực và Wireshark (cùng Quốc Anh).
+
+## Lê Minh Tiến – Kênh truyền · Script thí nghiệm · Thuyết trình
+
+- `src/tcpfc/channel.py`: trễ lan truyền RTT/2, thời gian phát theo băng thông, mất gói Bernoulli có seed.
+- Kiểm thử: `tests/test_channel.py`.
+- Script thí nghiệm: `scripts/run_all.py`, `run_experiments.py`, `plot_results.py`, `run_once.py`,
+  `trace.py`; cấu hình `configs/base.yaml`, `configs/scenarios.yaml` (4 kịch bản, 5 nhóm quét,
+  51 cấu hình × 5 seed = 255 lần chạy).
+- Thuyết trình phần hệ thống và thí nghiệm.
+
+---
+
+## Sản phẩm và nơi lưu
+
+| Sản phẩm | Nơi lưu |
+|---|---|
+| Mã nguồn mô phỏng, kiểm thử | `src/tcpfc/`, `tests/` |
+| Cấu hình, script, dữ liệu, biểu đồ | `configs/`, `scripts/`, `results/`, `plots/` |
+| Demo TCP thực: chương trình, file bắt gói, ảnh | `demo/` |
+| Báo cáo | `report/` |
+| Slide bảo vệ | `slides/` |
+| Nhật ký đóng góp, khai báo AI | `docs/NHAT_KY_DONG_GOP.md`, `docs/KHAI_BAO_AI.md` |

@@ -6,35 +6,38 @@ sequence/ACK tích lũy, bộ đệm nhận, **advertised window (rwnd)**, hành
 
 
 
-## Thành viên & phân công (tóm tắt — chi tiết ở [docs/PHAN_CONG.md](docs/PHAN_CONG.md))
+## Thành viên & phân công (chi tiết ở [docs/PHAN_CONG.md](docs/PHAN_CONG.md))
 
-<!-- | Mã | Thành viên | Vai trò chính | Thư mục / file sở hữu |
-|----|-----------|---------------|------------------------|
-| P1 | Quốc Anh | Code: **Bên gửi** + tích hợp + engine; thí nghiệm RTT, mất gói | `src/tcpfc/sender.py`, `src/tcpfc/simulation.py`,`engine.py` |
-| P2 | Quân | Code: **Bên nhận**, rwnd, **chỉ tiêu đo**; thí nghiệm buffer, tốc độ đọc | `src/tcpfc/receiver.py`, `src/tcpfc/metrics.py` |
-| P3 | Đức | Code: **Kênh**, **chạy thí nghiệm & vẽ biểu đồ**, demo TCP thật | `channel.py`, `scripts/`, `configs/`, `demo/` |
-| P4 | Tiến | **Báo cáo, slide** | `report/`, `docs/` | -->
+Nhóm 09 – Giảng viên hướng dẫn: PGS.TS. Trần Quang Vinh
+
+| Thành viên | MSSV | Phần phụ trách |
+|---|---|---|
+| Lã Quốc Anh | 20233247 | Bên gửi (`sender.py`), tích hợp mô phỏng (`simulation.py`), demo TCP thực và Wireshark (cùng Đức) |
+| Đỗ Hoàng Minh Quân | 20233591 | Bên nhận (`receiver.py`), chỉ tiêu đo (`metrics.py`), thuyết trình |
+| Vũ Minh Đức | 20233339 | Báo cáo, slide, bộ lập lịch sự kiện (`engine.py`), demo TCP thực và Wireshark (cùng Quốc Anh) |
+| Lê Minh Tiến | 20233668 | Kênh truyền (`channel.py`), script thí nghiệm, thuyết trình |
 
 ## Cấu trúc thư mục
 
 ```
 .
 ├── src/tcpfc/          # mã nguồn mô phỏng (package Python)
-│   ├── engine.py       # bộ lập lịch sự kiện (P3)
-│   ├── channel.py      # kênh: trễ một chiều, mất gói (P3)
-│   ├── segment.py      # cấu trúc Segment / Ack dùng chung (cả nhóm – sửa phải qua PR)
-│   ├── sender.py       # bên gửi: sliding window, RTO, persist timer (P1)
-│   ├── receiver.py     # bên nhận: buffer, rwnd, app read (P2)
-│   ├── metrics.py      # ghi log & tính chỉ tiêu (P2)
-│   └── simulation.py   # ghép các khối, chạy 1 lần mô phỏng (P1)
-├── configs/            # kịch bản YAML (P3)
-├── scripts/            # run_all.py (chạy tất cả), run_once.py, run_experiments.py, plot_results.py (P3)
-├── tests/              # kiểm thử pytest (mỗi người viết test cho module của mình)
-├── results/            # summary.csv (mean/std), raw/*.csv mỗi lần chạy, chuỗi thời gian (sinh tự động)
-├── plots/              # biểu đồ PNG/PDF (sinh tự động)
-├── report/             # báo cáo (P4 viết)
-├── demo/               # demo TCP thật 2 máy + Wireshark, pcap, ảnh chụp (P3)
-└── docs/               # MO_TA_KY_THUAT.md, phân công, giao diện module, quy trình git, nhật ký
+│   ├── engine.py       # bộ lập lịch sự kiện (Đức)
+│   ├── channel.py      # kênh: trễ RTT/2, băng thông, mất gói (Tiến)
+│   ├── segment.py      # cấu trúc Segment / Ack dùng chung
+│   ├── sender.py       # bên gửi: sliding window, RTO, persist timer (Quốc Anh)
+│   ├── receiver.py     # bên nhận: buffer, rwnd, app read, window update (Quân)
+│   ├── metrics.py      # ghi log & tính chỉ tiêu (Quân)
+│   └── simulation.py   # ghép các khối, chạy 1 lần mô phỏng (Quốc Anh)
+├── configs/            # tham số gốc và kịch bản YAML (Tiến)
+├── scripts/            # run_all.py, run_once.py, run_experiments.py, plot_results.py, trace.py (Tiến)
+├── tests/              # 26 kiểm thử pytest
+├── results/            # summary.csv (mean/std), raw/*.csv mỗi lần chạy, chuỗi thời gian
+├── plots/              # 8 biểu đồ PNG
+├── demo/               # demo TCP thực (1 máy và 2 máy) + Wireshark: chương trình, pcap, ảnh chụp
+├── report/             # báo cáo
+├── slides/             # slide bảo vệ
+└── docs/               # mô tả kỹ thuật, phân công, giao diện module, quy trình git, nhật ký, khai báo AI
 ```
 
 ## Chạy nhanh (3 lệnh)
@@ -73,9 +76,11 @@ python scripts/run_experiments.py        # thí nghiệm -> results/summary.csv,
 python scripts/plot_results.py           # biểu đồ -> plots/
 ```
 
-### Demo TCP thật trên 2 máy + Wireshark
+### Demo TCP thực + Wireshark (1 máy qua loopback hoặc 2 máy qua Wi-Fi)
 
-Xem [demo/README.md](demo/README.md).
+Xem [demo/README.md](demo/README.md). Kết quả: zero window, probe với khoảng chờ nhân đôi
+(0,31 → 0,61 → 1,22 → 2,41 → 4,81 s) và window update; khi ứng dụng đọc chậm, tốc độ truyền bằng tốc độ đọc
+(báo cáo mục 6.6, 6.7).
 
 ## Kết quả chính
 
@@ -101,14 +106,16 @@ Mô tả mô hình, giả định, công thức chỉ tiêu và nhận xét chi 
 
 ## Quy trình làm việc
 
-Đọc [docs/QUY_TRINH_GIT.md](docs/QUY_TRINH_GIT.md) trước khi commit. Tóm tắt:
-không push thẳng vào `main`; mỗi việc = 1 issue + 1 nhánh `pX/ten-viec` + 1 Pull Request có ít nhất 1 người review.
+Xem [docs/QUY_TRINH_GIT.md](docs/QUY_TRINH_GIT.md).
 
 ## Sản phẩm nộp (theo đề)
 
-- [ ] Báo cáo PDF 15–25 trang (`report/`)
-- [ ] Mã nguồn + config + dữ liệu CSV + script vẽ (repo này)
-- [ ] Video demo 3–5 phút / pcap / log (`demo/`)
-- [ ] Slide bảo vệ
-- [ ] Khai báo sử dụng AI ([docs/KHAI_BAO_AI.md](docs/KHAI_BAO_AI.md))
-- [ ] File nén `ET4230_HK[ky]_N[so-nhom]_D09.zip` (dùng `scripts/make_submission.sh`)
+- [x] Báo cáo: [report/BaoCao_ET4230_De09_Nhom09.docx](report/)
+- [x] Mã nguồn + config + dữ liệu CSV + script vẽ (repo này)
+- [x] Demo TCP thực: chương trình, ảnh chụp Wireshark ([demo/](demo/))
+- [ ] File bắt gói `demo/pcap/demo_zero_window.pcapng`, `demo/pcap/demo_2may.pcapng`
+- [ ] Video demo 3–5 phút
+- [x] Slide bảo vệ: [slides/](slides/)
+- [x] Khai báo sử dụng AI: [docs/KHAI_BAO_AI.md](docs/KHAI_BAO_AI.md)
+- [x] Nhật ký đóng góp: [docs/NHAT_KY_DONG_GOP.md](docs/NHAT_KY_DONG_GOP.md)
+- File nén nộp: `bash scripts/make_submission.sh <ky> 09` → `ET4230_HK<ky>_N09_D09.zip`

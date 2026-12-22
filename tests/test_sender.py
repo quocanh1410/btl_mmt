@@ -1,4 +1,4 @@
-"""P1 viết. Dùng channel/metrics giả để kiểm thử Sender độc lập."""
+"""Kiểm thử bên gửi, dùng channel/metrics giả. Phụ trách: Lã Quốc Anh."""
 # ==========================================================================================
 # KIỂM THỬ BÊN GỬI (sender.py) – 4 test, dùng kênh giả và metrics giả
 #   1. Không bao giờ gửi vượt rwnd: rwnd = 3 gói -> gửi đúng 3 gói rồi dừng.

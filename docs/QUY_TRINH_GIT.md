@@ -10,7 +10,7 @@ pytest
 ```
 
 ## Mỗi công việc
-1. Lấy (hoặc tạo) một **Issue** trên GitHub, gán cho mình, gắn label `P1`…`P4`.
+1. Lấy (hoặc tạo) một **Issue** trên GitHub, gán cho mình, gắn label người phụ trách.
 2. Cập nhật `main` và tạo nhánh:
    ```bash
    git checkout main && git pull
@@ -24,11 +24,11 @@ pytest
    docs(report): viết mục 5.2 bộ đệm nhận
    ```
 4. `git push -u origin p2/receiver-rwnd` → mở **Pull Request** vào `main`, ghi `Closes #<số issue>`.
-5. Ít nhất **1 người khác review và approve**; CI (pytest) phải xanh → P1 (hoặc người viết) merge.
+5. Ít nhất **1 người khác review và approve**; CI (pytest) phải xanh → nhóm trưởng (hoặc người viết) merge.
 6. Ghi 1 dòng vào `docs/NHAT_KY_DONG_GOP.md` (có thể ngay trong PR đó).
 
 ## Quy tắc
-- Không push thẳng vào `main` (P1 bật *branch protection*: Settings → Branches → Add rule → `main` → Require a pull request + 1 approval).
+- Không push thẳng vào `main` (nhóm trưởng bật *branch protection*: Settings → Branches → Add rule → `main` → Require a pull request + 1 approval).
 - Không commit `.venv/`, file build, video lớn (> 50 MB → để link Google Drive trong `demo/README.md`).
 - Không commit mật khẩu, token, khóa API.
 - File kết quả trong `results/raw/` chỉ commit **bản chạy cuối** để báo cáo dùng, kèm config và seed.

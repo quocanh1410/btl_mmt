@@ -1,7 +1,6 @@
-"""Bộ lập lịch sự kiện rời rạc. Chủ sở hữu: P3.
+"""Bộ lập lịch sự kiện rời rạc. Phụ trách: Vũ Minh Đức.
 
-Bản khởi đầu đã chạy được để P1/P2 code song song. P3 chịu trách nhiệm kiểm thử,
-mở rộng (ví dụ: log sự kiện, giới hạn số sự kiện để tránh vòng lặp vô hạn).
+Hàng đợi ưu tiên theo thời điểm; có giới hạn số sự kiện để tránh vòng lặp vô hạn.
 """
 # ==========================================================================================
 # FILE NÀY LÀM GÌ?  –  "ĐỒNG HỒ + SỔ HẸN"

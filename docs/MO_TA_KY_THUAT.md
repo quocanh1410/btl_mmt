@@ -84,7 +84,7 @@ Tham số cố định: 1 MB dữ liệu, MSS 1460 B, B = 65 535 B, RTT 100 ms, 
 | S3 đọc chậm | 100 kB/s | 99,5 kB/s | 100 | 0,995 | 77,1 % | **bên nhận là nút cổ chai** |
 | S4 tạm dừng 5 s | 100 kB/s | 66,4 kB/s | 100 (66,7 tính cả 5 s dừng) | – | 84,1 % | rwnd = 0 trong 4,9 s, 2 probe (cách 2 s – backoff), 5 window update |
 
-### Nhận xét (gợi ý cho mục 7 của báo cáo)
+### Nhận xét (báo cáo Chương 6)
 1. **Bên nhận thành nút cổ chai** khi R_app < B/RTT: goodput bám đúng R_app (S3: 99,5 % R_app), dữ liệu ứ ở
    bộ đệm nhận (77 %), dữ liệu đang bay chỉ còn ≈ R_app·RTT ≈ 10 KiB thay vì 64 KiB (Hình 8, 12).
 2. **Quét buffer (Hình 6)**: S1 tăng gần tuyến tính theo B (giới hạn cửa sổ) đến khi chạm băng thông
@@ -98,7 +98,7 @@ Tham số cố định: 1 MB dữ liệu, MSS 1460 B, B = 65 535 B, RTT 100 ms, 
    chỉ về 0 khi (a) ứng dụng **ngừng đọc** (S4, Hình 13), (b) ứng dụng đọc **theo cục lớn** – chu kỳ đọc ≥ 200 ms
    (Hình 10), hoặc (c) **R_app·RTT < MSS** – ví dụ S3 với RTT = 10 ms: 638 lần zero window.
    Nếu chu kỳ đọc dài tới mức mỗi lần đọc chỉ lấy được tối đa B byte (1 s), goodput giảm còn ≈ B/chu kỳ (62,5 kB/s).
-6. **Mất gói (Hình 9)**: goodput giảm rất mạnh (S1: 0,5 % mất gói → còn 31 %) vì mô hình không có fast
+6. **Mất gói (Hình 9)**: goodput giảm rất mạnh (S1: 0,5 % mất gói → còn 33 %) vì mô hình không có fast
    retransmit: mỗi gói mất phải chờ RTO = 1 s = 10 RTT rồi Go-Back-N. S3 giảm ít hơn về tương đối vì vốn đã
    bị giới hạn bởi bên nhận.
 7. Không mất gói thì kết quả **tất định** (độ lệch chuẩn = 0 qua 5 seed): ngẫu nhiên chỉ đến từ mất gói.

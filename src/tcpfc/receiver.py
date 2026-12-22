@@ -1,4 +1,4 @@
-"""Bên nhận TCP: bộ đệm, rwnd, ứng dụng đọc. Chủ sở hữu: P2.
+"""Bên nhận TCP: bộ đệm, rwnd, ứng dụng đọc. Phụ trách: Đỗ Hoàng Minh Quân.
 
 Giả định (ghi vào báo cáo):
 - Bộ đệm nhận cố định buffer_size = B byte, chứa cả dữ liệu đúng thứ tự chưa được ứng dụng

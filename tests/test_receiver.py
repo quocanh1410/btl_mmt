@@ -1,4 +1,4 @@
-"""P2 viết."""
+"""Kiểm thử bên nhận. Phụ trách: Đỗ Hoàng Minh Quân."""
 # ==========================================================================================
 # KIỂM THỬ BÊN NHẬN (receiver.py) – 4 test, dùng kênh giả và metrics giả
 #   1. Nhận gói -> rwnd giảm đúng bằng kích thước gói.

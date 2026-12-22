@@ -1,22 +1,22 @@
-# Báo cáo (15–25 trang, không tính phụ lục)
+# Báo cáo – Đề 09: TCP flow control
 
-**P4 viết toàn bộ** các section bằng Markdown trong `sections/`, dựa trên ghi chú kỹ thuật `docs/ghi_chu/p1..p3.md`, CSV trong `results/` và hình trong `plots/`. Xuất PDF, ví dụ:
-```bash
-pandoc report/sections/*.md -o report/ET4230_D09_BaoCao.pdf --pdf-engine=xelatex -V mainfont="Times New Roman" --toc
-```
-(hoặc chuyển sang Word/LaTeX nếu nhóm thích – thống nhất ở tuần 4).
-Hình lấy từ `plots/`, luôn ghi: tham số, số seed, đơn vị.
+| Tệp | Nội dung |
+|---|---|
+| `BaoCao_ET4230_De09_Nhom09.docx` | Báo cáo bài tập lớn (bản Word) |
 
-| File | Nội dung | Nguồn tư liệu cho P4 | Trang (dự kiến) |
-|---|---|---|---|
-| 01_muc_tieu.md | Mục tiêu, phạm vi, phân biệt flow vs congestion control | đề bài, P4 tự viết | 1–2 |
-| 02_ly_thuyet.md | Sliding window, seq/ACK, advertised window, zero window, persist timer, SWS; tài liệu | P4 tự nghiên cứu | 3–4 |
-| 03_kien_truc_mo_phong.md | Kiến trúc, engine sự kiện, mô hình kênh, giả định | ghi_chu/p3.md | 2–3 |
-| 04_mo_hinh_ben_gui.md | Thuật toán bên gửi, RTO, probe | ghi_chu/p1.md | 2 |
-| 05_mo_hinh_ben_nhan.md | Bộ đệm, rwnd, ứng dụng đọc, window update | ghi_chu/p2.md | 2 |
-| 06_thiet_ke_thi_nghiem.md | Kịch bản, tham số cố định/biến đổi, chỉ tiêu & công thức, seed | ghi_chu/p2.md, configs/ | 2 |
-| 07_phan_tich.md | Kết quả, biểu đồ, so sánh lý thuyết, receiver bottleneck | plots/, results/, ghi_chu/p1–p3 | 4–6 |
-| 08_doi_chieu_tcp_that.md | Thí nghiệm TCP thật + Wireshark, so sánh định tính | ghi_chu/p3.md, demo/ | 2 |
-| 09_han_che_ket_luan.md | Hạn chế, bài học, kết luận | mục 7 của mọi ghi chú | 1–2 |
-| 10_tai_lieu_tham_khao.md | RFC 9293, RFC 6298, RFC 1122 (SWS), giáo trình… | P4 | 1 |
-| 11_phu_luc.md | Phân công, nhật ký, khai báo AI, hướng dẫn chạy | docs/, README | – |
+Cấu trúc báo cáo:
+
+| Chương | Nội dung | Nguồn trong kho mã |
+|---|---|---|
+| 1 | Mục tiêu, phạm vi, phân công (Bảng 1.1) | `docs/PHAN_CONG.md` |
+| 2 | Cơ sở lý thuyết: seq/ACK, rwnd, cửa sổ trượt, zero window, SWS, RTO, giới hạn goodput | – |
+| 3 | Mô hình và kiến trúc mô phỏng, giả định, kiểm thử | `src/tcpfc/`, `tests/`, `docs/MO_TA_KY_THUAT.md` |
+| 4 | Thiết kế thí nghiệm: tham số, 4 kịch bản, 5 nhóm quét, chỉ tiêu | `configs/` |
+| 5 | Kết quả (Hình 5.1 – 5.8) | `results/summary.csv`, `plots/fig06…fig13` |
+| 6 | Phân tích; đối chiếu TCP thực một máy (6.6) và hai máy (6.7) | `demo/` |
+| 7–8 | Hạn chế, hướng phát triển, kết luận | – |
+| Phụ lục A | Hướng dẫn cài đặt và chạy lại | `README.md` |
+| Phụ lục B | Khai báo sử dụng AI | `docs/KHAI_BAO_AI.md` |
+
+Mọi số liệu trong Chương 5 chạy lại được bằng `python scripts/run_all.py`; số liệu mục 6.6 và 6.7 lấy từ
+`demo/pcap/demo_zero_window.pcapng` và `demo/pcap/demo_2may.pcapng`.

@@ -1,4 +1,4 @@
-"""Kênh truyền giữa bên gửi và bên nhận. Chủ sở hữu: P3.
+"""Kênh truyền giữa bên gửi và bên nhận. Phụ trách: Lê Minh Tiến.
 
 Giả định (ghi vào báo cáo):
 - Trễ một chiều = RTT/2, đối xứng; jitter tùy chọn (phân bố đều [-jitter, +jitter]).

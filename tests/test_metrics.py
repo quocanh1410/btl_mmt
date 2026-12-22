@@ -1,4 +1,4 @@
-"""P2 viết."""
+"""Kiểm thử chỉ tiêu đo. Phụ trách: Đỗ Hoàng Minh Quân."""
 # ==========================================================================================
 # KIỂM THỬ METRICS (metrics.py) – 2 test
 #   1. Trung bình theo thời gian tính đúng.

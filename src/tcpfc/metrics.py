@@ -1,4 +1,4 @@
-"""Ghi log và tính chỉ tiêu. Chủ sở hữu: P2.
+"""Ghi log và tính chỉ tiêu. Phụ trách: Đỗ Hoàng Minh Quân.
 
 Định nghĩa chỉ tiêu (đưa vào báo cáo, mục Thiết kế thí nghiệm):
 - completion_time (s)        = thời điểm ứng dụng nhận đọc xong byte cuối cùng

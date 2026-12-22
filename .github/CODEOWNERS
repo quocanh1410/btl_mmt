@@ -1,19 +1,7 @@
-# Thay @username bằng tài khoản GitHub thật của từng người (không có dấu <>)
-# P1
-/src/tcpfc/sender.py      @P1_USERNAME
-/src/tcpfc/simulation.py  @P1_USERNAME
-# P2
-/src/tcpfc/receiver.py    @P2_USERNAME
-/src/tcpfc/metrics.py     @P2_USERNAME
-# P3
-/src/tcpfc/engine.py      @P3_USERNAME
-/src/tcpfc/channel.py     @P3_USERNAME
-/demo/                    @P3_USERNAME
-/scripts/                 @P3_USERNAME
-/configs/                 @P3_USERNAME
-# P4 (báo cáo)
-/report/                  @P4_USERNAME
-/docs/                    @P4_USERNAME
-# Giao diện chung – cần cả nhóm
-/src/tcpfc/segment.py     @P1_USERNAME @P2_USERNAME @P3_USERNAME @P4_USERNAME
-/docs/GIAO_DIEN.md        @P1_USERNAME @P2_USERNAME @P3_USERNAME @P4_USERNAME
+# Người phụ trách từng phần (theo Bảng 1.1 của báo cáo, chi tiết ở docs/PHAN_CONG.md):
+#   sender.py, simulation.py, demo/           – Lã Quốc Anh
+#   receiver.py, metrics.py                   – Đỗ Hoàng Minh Quân
+#   engine.py, report/, slides/, demo/        – Vũ Minh Đức
+#   channel.py, scripts/, configs/            – Lê Minh Tiến
+# Kho mã do nhóm trưởng quản lý; mọi thay đổi cần nhóm trưởng xem lại.
+*  @quocanh1410

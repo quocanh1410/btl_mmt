@@ -1,4 +1,4 @@
-"""Vẽ biểu đồ từ results/. Chủ sở hữu: P3.
+"""Vẽ biểu đồ từ results/. Phụ trách: Lê Minh Tiến.
 
 Mỗi hình: tiêu đề, nhãn trục có ĐƠN VỊ, chú giải, error bar = độ lệch chuẩn qua các seed.
 Đường nét đứt màu xám = giới hạn lý thuyết min(B/RTT, băng thông, R_app).

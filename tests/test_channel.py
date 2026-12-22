@@ -1,4 +1,4 @@
-"""P3 viết thêm. Bỏ @pytest.mark.todo khi channel.py xong."""
+"""Kiểm thử kênh truyền. Phụ trách: Lê Minh Tiến."""
 # ==========================================================================================
 # KIỂM THỬ KÊNH TRUYỀN (channel.py) – 3 test
 #   1. Trễ một chiều đúng bằng RTT/2.

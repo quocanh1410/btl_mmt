@@ -1,4 +1,4 @@
-"""Bên gửi TCP (rút gọn, chỉ flow control). Chủ sở hữu: P1.
+"""Bên gửi TCP (rút gọn, chỉ flow control). Phụ trách: Lã Quốc Anh.
 
 Giả định (ghi vào báo cáo):
 - Ứng dụng gửi luôn có sẵn dữ liệu (bulk transfer total_bytes byte).
