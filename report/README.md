@@ -2,6 +2,7 @@
 
 | Tệp | Nội dung |
 |---|---|
+| `BaoCao_ET4230_De09_Nhom09.pdf` | Báo cáo bài tập lớn (bản PDF) |
 | `BaoCao_ET4230_De09_Nhom09.docx` | Báo cáo bài tập lớn (bản Word) |
 
 Cấu trúc báo cáo:

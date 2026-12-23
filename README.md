@@ -110,10 +110,10 @@ Xem [docs/QUY_TRINH_GIT.md](docs/QUY_TRINH_GIT.md).
 
 ## Sản phẩm nộp (theo đề)
 
-- [x] Báo cáo: [report/BaoCao_ET4230_De09_Nhom09.docx](report/)
+- [x] Báo cáo: [report/BaoCao_ET4230_De09_Nhom09.pdf](report/BaoCao_ET4230_De09_Nhom09.pdf) (bản Word cùng thư mục)
 - [x] Mã nguồn + config + dữ liệu CSV + script vẽ (repo này)
 - [x] Demo TCP thực: chương trình, ảnh chụp Wireshark ([demo/](demo/))
-- [ ] File bắt gói `demo/pcap/demo_zero_window.pcapng`, `demo/pcap/demo_2may.pcapng`
+- [x] File bắt gói `demo/pcap/demo_zero_window.pcapng`, `demo/pcap/demo_2may.pcapng`
 - [ ] Video demo 3–5 phút
 - [x] Slide bảo vệ: [slides/](slides/)
 - [x] Khai báo sử dụng AI: [docs/KHAI_BAO_AI.md](docs/KHAI_BAO_AI.md)
